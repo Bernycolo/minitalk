@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:51:42 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/03/24 19:37:06 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/03/25 18:45:03 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include <stdlib.h>	// malloc, free, exit
 #include <unistd.h>	// getpid, pause, sleep, usleep, write, 
 #include <stdio.h>
-#include "libft/libft.h"
+#include "../includes/libft/libft.h"
 
 #define BUFFER_SIZE 16384
 
