@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:51:42 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/03/26 17:19:22 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/03/26 21:44:58 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static char	*g_buffer;
 
-void	print_msg(void)
+int	print_msg(void)
 {
 	int	i;
 
@@ -26,6 +26,7 @@ void	print_msg(void)
 	}
 	write (1, "\n", 1);
 	ft_bzero(g_buffer, BUFFER_SIZE);
+	return (0);
 }
 
 void	sig_handler(int sign)
@@ -34,7 +35,7 @@ void	sig_handler(int sign)
 	static int				bit;
 	static int				j;
 
-	if (sign == SIGINT)
+	if (sign == SIGINT || sign == SIGTERM)
 	{
 		write (1, "\nAdios!\n", 8);
 		free (g_buffer);
@@ -45,17 +46,18 @@ void	sig_handler(int sign)
 	bit++;
 	if (bit == 8)
 	{
-		j = ft_strlen(g_buffer);
-		if (j < BUFFER_SIZE - 2)
-			g_buffer[j] = byte;
-		if (byte == '\0')
-			print_msg();
+		if (!g_buffer[0])
+			j = 0;
+		if ((j < BUFFER_SIZE - 2) && byte)
+			g_buffer[j++] = byte;
+		if (!byte)
+			j = print_msg();
 		bit = 0;
 		byte = 0;
 	}
 }
 
-int	main(void)
+int	init_signals(void)
 {
 	struct sigaction	act;
 	sigset_t			sigset;
@@ -63,20 +65,31 @@ int	main(void)
 	sigemptyset(&sigset);
 	sigaddset(&sigset, SIGUSR1);
 	sigaddset(&sigset, SIGUSR2);
+	sigaddset(&sigset, SIGINT);
+	sigaddset(&sigset, SIGTERM);
 	act.sa_handler = &sig_handler;
 	act.sa_mask = sigset;
 	act.sa_flags = 0;
+	if ((sigaction(SIGUSR1, &act, NULL) == -1)
+		|| (sigaction(SIGUSR2, &act, NULL) == -1)
+		|| (sigaction(SIGINT, &act, NULL) == -1)
+		|| (sigaction(SIGTERM, &act, NULL) == -1))
+		return (-1);
+	return (0);
+}
+
+int	main(void)
+{
 	printf("	********	MiniTalk by bconejo-	********\n");
 	printf("		El PID del server es: %d\n", getpid());
+	if (init_signals() == -1)
+	{
+		printf("Error en la comunicación de señales!");
+		exit (EXIT_FAILURE);
+	}
 	g_buffer = malloc(BUFFER_SIZE);
 	ft_bzero(g_buffer, BUFFER_SIZE);
-	if (sigaction(SIGUSR1, &act, NULL) == -1)
-		printf("\nNo llegó SIGUSR1\n");
-	if (sigaction(SIGUSR2, &act, NULL) == -1)
-		printf("\nNo llegó SIGUSR2\n");
-	sigaction(SIGINT, &act, NULL);
 	while (1)
 		pause();
-	printf("\n");
 	return (0);
 }

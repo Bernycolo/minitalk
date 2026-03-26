@@ -6,13 +6,13 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:51:35 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/03/26 17:19:57 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/03/26 20:35:42 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minitalk.h"
 
-void	build_char(unsigned char c, int pid)
+void	send_char(unsigned char c, int pid)
 {
 	int	i;
 
@@ -46,8 +46,8 @@ void	send_msg(char *str, int pid)
 
 	i = 0;
 	while (str[i])
-		build_char((unsigned char) str[i++], pid);
-	build_char('\0', pid);
+		send_char((unsigned char) str[i++], pid);
+	send_char('\0', pid);
 }
 
 int	validate_pid(int pid)

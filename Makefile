@@ -6,7 +6,7 @@
 #    By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/26 14:46:38 by bconejo-          #+#    #+#              #
-#    Updated: 2026/03/26 15:51:46 by bconejo-         ###   ########.fr        #
+#    Updated: 2026/03/26 21:04:46 by bconejo-         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -67,6 +67,3 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
-
-# Bonus rule
-#bonus: $(BONUS_NAME)
