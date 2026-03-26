@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:51:35 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/03/25 18:45:24 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/03/26 12:42:54 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 
 #define TIME 50
 
-void	send_char(unsigned char c, int pid)
+void	build_char(unsigned char c, int pid)
 {
 	int	i;
 
@@ -29,7 +29,7 @@ void	send_char(unsigned char c, int pid)
 		{
 			if (kill(pid, SIGUSR1))
 			{
-				printf ("No se pudo enviar SIGUSR1\n");
+				printf ("Error: No se pudo enviar SIGUSR1\n");
 				exit (EXIT_FAILURE);
 			}
 		}
@@ -37,7 +37,7 @@ void	send_char(unsigned char c, int pid)
 		{
 			if (kill(pid, SIGUSR2))
 			{
-				printf ("No se pudo enviar SIGUSR2\n");
+				printf ("Error: No se pudo enviar SIGUSR2\n");
 				exit (EXIT_FAILURE);
 			}
 		}
@@ -52,8 +52,8 @@ void	send_msg(char *str, int pid)
 
 	i = 0;
 	while (str[i])
-		send_char((unsigned char) str[i++], pid);
-	send_char('\0', pid);
+		build_char((unsigned char) str[i++], pid);
+	build_char('\0', pid);
 }
 
 static int	validate_pid(int pid)
@@ -62,7 +62,8 @@ static int	validate_pid(int pid)
 	{
 		if (kill(pid, 0))
 		{
-			printf ("PID no encontrado!\n");
+			printf ("PID no encontrado");
+			printf (", el servidor no se está ejecutando o PID erróneo\n");
 			exit (EXIT_FAILURE);
 		}
 		return (1);
@@ -86,7 +87,8 @@ int	main(int argc, char **argv)
 	}
 	else
 	{
-		printf ("Números de argumentos inválido!\n");
+		printf ("Número de argumentos inválido!\n");
+		printf("client PID <texto>\n");
 		exit (EXIT_FAILURE);
 	}
 	exit (EXIT_SUCCESS);
