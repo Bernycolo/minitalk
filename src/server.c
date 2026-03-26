@@ -6,54 +6,52 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:51:42 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/03/25 18:45:03 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/03/26 17:19:22 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <signal.h>	// signal, sigemptyset, sigaddset, sigaction, kill
-#include <stdlib.h>	// malloc, free, exit
-#include <unistd.h>	// getpid, pause, sleep, usleep, write, 
-#include <stdio.h>
-#include "../includes/libft/libft.h"
+#include "../includes/minitalk.h"
 
-#define BUFFER_SIZE 16384
+static char	*g_buffer;
 
-static char	*buffer;
-
-static void	print_msg(void)
+void	print_msg(void)
 {
 	int	i;
 
 	i = 0;
-	while (buffer[i])
+	while (g_buffer[i])
 	{
-		write (1, &buffer[i], 1);
+		write (1, &g_buffer[i], 1);
 		i++;
 	}
 	write (1, "\n", 1);
-	ft_bzero(buffer, BUFFER_SIZE);
+	ft_bzero(g_buffer, BUFFER_SIZE);
 }
 
-static void	sig_handler(int sign)
+void	sig_handler(int sign)
 {
-	static unsigned char	result;
-	static int				i;
+	static unsigned char	byte;
+	static int				bit;
 	static int				j;
 
-	if (sign == SIGUSR1)
-		result |= (1 << (7 - i));
-	i++;
-	if (i == 8)
+	if (sign == SIGINT)
 	{
-		j = 0;
-		while (buffer[j] && j < BUFFER_SIZE - 2)
-			j++;
+		write (1, "\nAdios!\n", 8);
+		free (g_buffer);
+		exit (EXIT_SUCCESS);
+	}
+	if (sign == SIGUSR1)
+		byte |= (1 << (7 - bit));
+	bit++;
+	if (bit == 8)
+	{
+		j = ft_strlen(g_buffer);
 		if (j < BUFFER_SIZE - 2)
-			buffer[j] = result;
-		if (result == '\0')
+			g_buffer[j] = byte;
+		if (byte == '\0')
 			print_msg();
-		i = 0;
-		result = 0;
+		bit = 0;
+		byte = 0;
 	}
 }
 
@@ -68,13 +66,15 @@ int	main(void)
 	act.sa_handler = &sig_handler;
 	act.sa_mask = sigset;
 	act.sa_flags = 0;
-	printf("El PID del server es: %d\n", getpid());
-	buffer = malloc(BUFFER_SIZE);
-	ft_bzero(buffer, BUFFER_SIZE);
+	printf("	********	MiniTalk by bconejo-	********\n");
+	printf("		El PID del server es: %d\n", getpid());
+	g_buffer = malloc(BUFFER_SIZE);
+	ft_bzero(g_buffer, BUFFER_SIZE);
 	if (sigaction(SIGUSR1, &act, NULL) == -1)
 		printf("\nNo llegó SIGUSR1\n");
 	if (sigaction(SIGUSR2, &act, NULL) == -1)
 		printf("\nNo llegó SIGUSR2\n");
+	sigaction(SIGINT, &act, NULL);
 	while (1)
 		pause();
 	printf("\n");
