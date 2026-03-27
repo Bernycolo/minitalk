@@ -1,0 +1,85 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/04/29 15:53:22 by bconejo-          #+#    #+#             */
+/*   Updated: 2025/05/16 16:55:01 by bconejo-         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <stdio.h>
+//#include <libc.h>
+#include "libft.h"
+
+int	main(void)
+{
+/*	char	*str;
+	char	*stri;
+	char	str2[50];
+	char	str3[50];
+
+	str = "Hola que ase?, ";
+	stri = "123456";
+	printf("Cadena 1: %s\n", str);
+	printf("Cadena 2: %s\n", stri);
+	printf("Cadena 3: %s\n", str2);
+	printf("Cadena 4: %s\n", str3);
+	printf("La cadena 3 es de longitud %d después del strlcat\n", (int)strlcat(str2, str, 16*sizeof(char)));
+	printf("Cadena 1 después de ft_strlcat: %s\n", str);
+	printf("Cadena 2 después de ft_strlcat: %s\n", stri);
+	printf("Cadena 3 después de ft_strlcat: %s\n", str2);
+	printf("Cadena 3 después del 2º ft_strlcat tiene longitud %d: \n", (int)strlcat(str2, stri, 0*sizeof(char)));
+	printf("Cadena 3 después del 2º ft_strlcat: %s\n", str2);
+*/
+/*
+char buffer1[20] = "Hello";
+char buffer2[20] = "Hello";
+const char *to_add = " World";
+
+size_t result_std = strlcat(buffer1, to_add, sizeof(buffer1));
+size_t result_ft  = ft_strlcat(buffer2, to_add, sizeof(buffer2));
+
+printf("== strlcat ==\n");
+printf("Buffer: '%s'\n", buffer1);
+printf("Returned: %zu\n\n", result_std);
+
+printf("== ft_strlcat ==\n");
+printf("Buffer: '%s'\n", buffer2);
+printf("Returned: %zu\n\n", result_ft);
+
+// Caso límite: tamaño más pequeño que dst original
+char small1[5] = "42";
+char small2[5] = "42";
+result_std = strlcat(small1, " Student", sizeof(small1));
+result_ft  = ft_strlcat(small2, " Student", sizeof(small2));
+
+printf("== Small buffer test ==\n");
+printf("strlcat: '%s' (ret: %zu)\n", small1, result_std);
+printf("ft_strlcat: '%s' (ret: %zu)\n", small2, result_ft);
+
+	char	*s1 = "8";
+	char	*s2 = "90";
+	int	salida1;
+	int	salida2;
+
+	printf("cadena 1: %s\n", s1);
+	printf("cadena 2: %s\n", s2);
+	salida1 = ft_atoi(s1);
+	printf("salida 1: %d\n", salida1);
+	salida2 = ft_atoi(s2);
+	printf("salida 2: %d\n", salida2);
+	//printf("El numero %s es el número: %d\n", s1, ft_atoi(s1));
+	//printf("El numero %s es el número: %d\n", s2, ft_atoi(s2));
+*/
+
+	char	**prueba;
+
+	prueba = ft_split("   hola que  hase    melon   ", 's');
+	if (!prueba)
+		printf("Genial!\n");
+
+	return (0);
+}

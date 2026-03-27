@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/26 19:42:30 by bconejo-          #+#    #+#             */
-/*   Updated: 2025/05/24 18:23:28 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/03/27 00:34:10 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include <unistd.h>
 # include <stdint.h>
 # include <stdlib.h>
+# include <stdarg.h>	// For ft_printf
 
 /* -------------		libc's functions		------------- */
 
@@ -77,5 +78,14 @@ void	ft_lstdelone(t_list *lst, void (*del)(void *));
 void	ft_lstclear(t_list **lst, void (*del)(void *));
 void	ft_lstiter(t_list *lst, void (*f)(void *));
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del) (void *));
+
+/* -------------		    ft_printf			------------- */
+
+int		ft_printf(char const *str, ...);
+int		print_char(int c);
+int		print_str(char *str);
+int		print_ptr(void *ptr);
+int		print_digit(long n, int base, char specifier);
+int		print_udigit(unsigned long n, int base, char specifier);
 
 #endif

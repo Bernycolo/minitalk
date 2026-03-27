@@ -6,7 +6,7 @@
 #    By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/26 14:46:38 by bconejo-          #+#    #+#              #
-#    Updated: 2026/03/26 21:04:46 by bconejo-         ###   ########.fr        #
+#    Updated: 2026/03/27 02:12:58 by bconejo-         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -20,32 +20,25 @@ OBJ_DIR = obj
 
 SERVER = server
 CLIENT = client
-NAME = $(SERVER) $(CLIENT)
+#NAME = $(SERVER) $(CLIENT)
 
 # Files
-SRV_SRC = $(SRC_DIR)/server.c
-CLT_SRC = $(SRC_DIR)/client.c
-
 SRV_OBJ = $(OBJ_DIR)/server.o
 CLT_OBJ = $(OBJ_DIR)/client.o
 
 # Libft
 LIBFT_DIR = includes/libft
 LIBFT = $(LIBFT_DIR)/libft.a
-LIBFT_SRCS = $(wildcard $(LIBFT_DIR)/*.c)
-LIBFT_OBJS = $(LIBFT_SRCS:.c=.o)
+LIBFT_DEPS = $(wildcard $(LIBFT_DIR)/*.c) $(wildcard $(LIBFT_DIR)/*.h) $(LIBFT_DIR)/Makefile
 
 # Rules
-all: $(NAME)
+all: $(SERVER) $(CLIENT)
 
 $(OBJ_DIR):
 	@mkdir -p $(OBJ_DIR)
 
-$(LIBFT): $(LIBFT_OBJS)
-	@ar rcs $(LIBFT) $(LIBFT_OBJS)
-
-$(LIBFT_DIR)/%.o: $(LIBFT_DIR)/%.c
-	@$(CC) $(CFLAGS) -c $< -o $@
+$(LIBFT): $(LIBFT_DEPS)
+	@$(MAKE) -C $(LIBFT_DIR)
 
 $(SERVER): $(OBJ_DIR) $(SRV_OBJ) $(LIBFT)
 	@$(CC) $(CFLAGS) $(INCLUDES) $(SRV_OBJ) $(LIBFT) -o $(SERVER)
@@ -58,11 +51,13 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 
 # Other rules
 clean:
-	@rm -f $(SRV_OBJ) $(CLT_OBJ) $(LIBFT_OBJS) $(LIBFT)
+	@rm -f $(SRV_OBJ) $(CLT_OBJ)
 	@rm -rf $(OBJ_DIR)
+	@$(MAKE) -C $(LIBFT_DIR) clean
 
 fclean: clean
 	@rm -f $(SERVER) $(CLIENT)
+	@$(MAKE) -C $(LIBFT_DIR) fclean
 
 re: fclean all
 
