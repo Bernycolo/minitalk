@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:51:42 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/03/27 14:25:56 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/03/27 17:40:51 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,6 @@ int	init_signals(void)
 	sigaddset(&sigset, SIGTERM);
 	act.sa_handler = &sig_handler;
 	act.sa_mask = sigset;
-	act.sa_flags = 0;
 	if ((sigaction(SIGUSR1, &act, NULL) == -1)
 		|| (sigaction(SIGUSR2, &act, NULL) == -1)
 		|| (sigaction(SIGINT, &act, NULL) == -1)
@@ -88,6 +87,8 @@ int	main(void)
 		exit (EXIT_FAILURE);
 	}
 	g_buffer = malloc(BUFFER_SIZE);
+	if (!g_buffer)
+		exit (EXIT_FAILURE);
 	ft_bzero(g_buffer, BUFFER_SIZE);
 	while (1)
 		pause();

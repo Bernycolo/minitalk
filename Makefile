@@ -6,7 +6,7 @@
 #    By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/26 14:46:38 by bconejo-          #+#    #+#              #
-#    Updated: 2026/03/27 14:32:56 by bconejo-         ###   ########.fr        #
+#    Updated: 2026/03/27 14:53:08 by bconejo-         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -55,12 +55,12 @@ clean:
 	@rm -f $(SRV_OBJ) $(CLT_OBJ)
 	@rm -rf $(OBJ_DIR)
 	@$(MAKE) -C $(LIBFT_DIR) clean
-	@echo ""Limpieza de archivos obj completada.
+	@echo "Limpieza de archivos obj completada."
 
 fclean: clean
 	@rm -f $(SERVER) $(CLIENT)
 	@$(MAKE) -C $(LIBFT_DIR) fclean
-	@echo "Limpieza completada."
+	@echo "Limpieza de archivos ejecutables completada."
 
 re: fclean all
 
