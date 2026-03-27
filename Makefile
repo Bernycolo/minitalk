@@ -6,13 +6,14 @@
 #    By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/26 14:46:38 by bconejo-          #+#    #+#              #
-#    Updated: 2026/03/27 02:12:58 by bconejo-         ###   ########.fr        #
+#    Updated: 2026/03/27 14:32:56 by bconejo-         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 # Variables
 CC = cc
 CFLAGS = -Wall -Werror -Wextra
+MAKEFLAGS += --no-print-directory
 INCLUDES = -I includes
 
 SRC_DIR = src
@@ -54,10 +55,12 @@ clean:
 	@rm -f $(SRV_OBJ) $(CLT_OBJ)
 	@rm -rf $(OBJ_DIR)
 	@$(MAKE) -C $(LIBFT_DIR) clean
+	@echo ""Limpieza de archivos obj completada.
 
 fclean: clean
 	@rm -f $(SERVER) $(CLIENT)
 	@$(MAKE) -C $(LIBFT_DIR) fclean
+	@echo "Limpieza completada."
 
 re: fclean all
 
