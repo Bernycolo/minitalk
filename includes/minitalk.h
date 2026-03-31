@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 17:10:39 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/03/31 17:18:09 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/03/31 18:12:43 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,12 +28,12 @@
 # endif
 
 //				Client
+void	ack_handler(int sig);
 void	send_char(unsigned char c, int pid);
 void	send_msg(char *str, int pid);
 int		validate_pid(int pid);
 
 //				Server
-int		print_msg(void);
 void	handler_byte(unsigned char *byte, int *bit, int *j, pid_t pid);
 void	sig_handler(int sign, siginfo_t *info, void *context);
 int		init_signals(void);

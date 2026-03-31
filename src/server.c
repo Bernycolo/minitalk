@@ -6,18 +6,13 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:51:42 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/03/31 17:39:27 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/03/31 18:04:55 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minitalk.h"
 
 static char	*g_buffer;
-
-int	print_msg(void)
-{
-	return (0);
-}
 
 void	handler_byte(unsigned char *byte, int *bit, int *j, pid_t pid)
 {
