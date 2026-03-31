@@ -36,9 +36,11 @@ Genera dos ejecutables:
 - `make re` : recompila desde cero
 
 ## Recursos
-En el siguiente artículo podemos ver una explicación sobre la generación y manejo de señales de Linux.
+En los siguientes artículos podemos ver una explicación sobre la generación y manejo de señales de Linux.
 
 [Console-Linux](https://es.console-linux.com/?p=12707)
+
+[DelftStack](https://www.delftstack.com/es/howto/c/send-signal-to-process-in-c/)
 
 ## Autor
 bconejo- (42 Málaga)
