@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:51:42 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/03/31 18:04:55 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/03/31 18:40:31 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,8 +75,11 @@ int	init_signals(void)
 
 int	main(void)
 {
-	ft_printf("	********	MiniTalk by bconejo-	********\n");
-	ft_printf("		El PID del server es: %d\n", getpid());
+	ft_printf("\033[2J\033[H");
+	ft_printf("	*************************************************\n");
+	ft_printf("	*		MiniTalk by bconejo-		*\n");
+	ft_printf("	*************************************************\n");
+	ft_printf("		El PID del servidor es: %d\n\n", getpid());
 	if (init_signals() == -1)
 	{
 		ft_printf("Error en la comunicación de señales!");
