@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:51:42 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/03/27 17:40:51 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/03/31 17:39:27 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,25 +16,34 @@ static char	*g_buffer;
 
 int	print_msg(void)
 {
-	int	i;
-
-	i = 0;
-	while (g_buffer[i])
-	{
-		write (1, &g_buffer[i], 1);
-		i++;
-	}
-	write (1, "\n", 1);
-	ft_bzero(g_buffer, BUFFER_SIZE);
 	return (0);
 }
 
-void	sig_handler(int sign)
+void	handler_byte(unsigned char *byte, int *bit, int *j, pid_t pid)
+{
+	if (!g_buffer[0])
+		*j = 0;
+	if ((*j < BUFFER_SIZE - 2) && *byte)
+		g_buffer[(*j)++] = *byte;
+	if (!*byte)
+	{
+		ft_printf("%s\n", g_buffer);
+		ft_bzero(g_buffer, BUFFER_SIZE);
+		*j = 0;
+	}
+	if (kill(pid, SIGUSR1))
+		exit(EXIT_FAILURE);
+	*bit = 0;
+	*byte = 0;
+}
+
+void	sig_handler(int sign, siginfo_t *info, void *context)
 {
 	static unsigned char	byte;
 	static int				bit;
 	static int				j;
 
+	(void)context;
 	if (sign == SIGINT || sign == SIGTERM)
 	{
 		write (1, "\nAdios!\n", 8);
@@ -45,16 +54,7 @@ void	sig_handler(int sign)
 		byte |= (1 << (7 - bit));
 	bit++;
 	if (bit == 8)
-	{
-		if (!g_buffer[0])
-			j = 0;
-		if ((j < BUFFER_SIZE - 2) && byte)
-			g_buffer[j++] = byte;
-		if (!byte)
-			j = print_msg();
-		bit = 0;
-		byte = 0;
-	}
+		handler_byte(&byte, &bit, &j, info->si_pid);
 }
 
 int	init_signals(void)
@@ -67,8 +67,9 @@ int	init_signals(void)
 	sigaddset(&sigset, SIGUSR2);
 	sigaddset(&sigset, SIGINT);
 	sigaddset(&sigset, SIGTERM);
-	act.sa_handler = &sig_handler;
+	act.sa_sigaction = sig_handler;
 	act.sa_mask = sigset;
+	act.sa_flags = SA_SIGINFO;
 	if ((sigaction(SIGUSR1, &act, NULL) == -1)
 		|| (sigaction(SIGUSR2, &act, NULL) == -1)
 		|| (sigaction(SIGINT, &act, NULL) == -1)

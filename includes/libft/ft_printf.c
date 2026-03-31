@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/06 17:59:32 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/03/27 02:18:23 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/03/31 16:57:18 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,36 +58,3 @@ int	ft_printf(char const *str, ...)
 	va_end(vargs);
 	return (count);
 }
-/* 
-int	main(void)
-{
-	int	count;
-	int	*ptr;
-	int	*ptr2;
-
-	ptr = NULL;
-	count = 0;
-	ptr2 = &count;
-	count = ft_printf("Hola %s\n", "Pepe");
-	printf("Se han impreso %d caracteres.\n", count);
-	count = printf("Hola %s\n", "Pepe");
-	printf("Se han impreso %d caracteres.\n", count);
-	count = ft_printf("%X", 255);
-	printf("\nSe han impreso %d caracteres.\n", count);
-	count = printf("%X", 255);
-	printf("\nSe han impreso %d caracteres.\n", count);
-	count = ft_printf("%d", -255);
-	printf("\nSe han impreso %d caracteres.\n", count);
-	count = printf("%d", -255);
-	printf("\nSe han impreso %d caracteres.\n", count);
-	count = printf("%p", ptr);
-	printf("\nSe han impreso %d caracteres.\n", count);
-	count = ft_printf("%p", ptr);
-	printf("\nSe han impreso %d caracteres.\n", count);
-	count = printf("%p", ptr2);
-	printf("\nSe han impreso %d caracteres.\n", count);
-	count = ft_printf("%p", ptr2);
-	printf("\nSe han impreso %d caracteres.\n", count);
-	return (0);
-}
- */
