@@ -6,7 +6,7 @@
 #    By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/26 14:46:38 by bconejo-          #+#    #+#              #
-#    Updated: 2026/03/27 14:53:08 by bconejo-         ###   ########.fr        #
+#    Updated: 2026/04/12 22:25:58 by bconejo-         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,7 +21,7 @@ OBJ_DIR = obj
 
 SERVER = server
 CLIENT = client
-#NAME = $(SERVER) $(CLIENT)
+NAME = minitalk
 
 # Files
 SRV_OBJ = $(OBJ_DIR)/server.o
@@ -33,7 +33,9 @@ LIBFT = $(LIBFT_DIR)/libft.a
 LIBFT_DEPS = $(wildcard $(LIBFT_DIR)/*.c) $(wildcard $(LIBFT_DIR)/*.h) $(LIBFT_DIR)/Makefile
 
 # Rules
-all: $(SERVER) $(CLIENT)
+$(NAME): $(SERVER) $(CLIENT)
+
+all: $(NAME)
 
 $(OBJ_DIR):
 	@mkdir -p $(OBJ_DIR)
@@ -64,4 +66,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: $(NAME) all clean fclean re
