@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:51:35 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/03/31 16:16:01 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/04/17 17:36:34 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,25 +27,19 @@ void	send_char(unsigned char c, int pid)
 	i = 0;
 	while (i < 8)
 	{
+		g_ack = 0;
 		if ((c >> (7 - i)) & 1)
 		{
 			if (kill(pid, SIGUSR1))
-			{
-				ft_printf ("Error: No se pudo enviar SIGUSR1\n");
-				exit (EXIT_FAILURE);
-			}
+				exit (ft_printf ("Error: No se pudo enviar SIGUSR1\n"));
 		}
-		else
-		{
-			if (kill(pid, SIGUSR2))
-			{
-				ft_printf ("Error: No se pudo enviar SIGUSR2\n");
-				exit (EXIT_FAILURE);
-			}
-		}
-		usleep(TIME);
+		else if (kill(pid, SIGUSR2))
+			exit (ft_printf ("Error: No se pudo enviar SIGUSR2\n"));
+		while (!g_ack)
+			usleep(TIME);
 		i++;
 	}
+	return ;
 }
 
 void	send_msg(char *str, int pid)
@@ -55,16 +49,11 @@ void	send_msg(char *str, int pid)
 	i = 0;
 	while (str[i])
 	{
-		g_ack = 0;
 		send_char((unsigned char) str[i], pid);
-		while (!g_ack)
-			usleep(TIME);
 		i++;
 	}
 	g_ack = 0;
 	send_char('\0', pid);
-	while (!g_ack)
-		usleep(TIME);
 	return ;
 }
 
@@ -74,8 +63,8 @@ int	validate_pid(int pid)
 	{
 		if (kill(pid, 0))
 		{
-			ft_printf ("PID no encontrado");
-			ft_printf (", el servidor no se está ejecutando o PID erróneo\n");
+			ft_printf ("PID no encontrado, el servidor no se está "
+				"ejecutando o PID erróneo\n");
 			exit (EXIT_FAILURE);
 		}
 		return (1);

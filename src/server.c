@@ -6,15 +6,15 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:51:42 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/03/31 18:40:31 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/04/17 17:56:23 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minitalk.h"
 
-static char	*g_buffer;
+static char	g_buffer[BUFFER_SIZE];
 
-void	handler_byte(unsigned char *byte, int *bit, int *j, pid_t pid)
+void	handler_byte(unsigned char *byte, int *bit, int *j)
 {
 	if (!g_buffer[0])
 		*j = 0;
@@ -26,8 +26,6 @@ void	handler_byte(unsigned char *byte, int *bit, int *j, pid_t pid)
 		ft_bzero(g_buffer, BUFFER_SIZE);
 		*j = 0;
 	}
-	if (kill(pid, SIGUSR1))
-		exit(EXIT_FAILURE);
 	*bit = 0;
 	*byte = 0;
 }
@@ -42,14 +40,14 @@ void	sig_handler(int sign, siginfo_t *info, void *context)
 	if (sign == SIGINT || sign == SIGTERM)
 	{
 		write (1, "\nAdios!\n", 8);
-		free (g_buffer);
 		exit (EXIT_SUCCESS);
 	}
 	if (sign == SIGUSR1)
 		byte |= (1 << (7 - bit));
+	kill(info->si_pid, SIGUSR1);
 	bit++;
 	if (bit == 8)
-		handler_byte(&byte, &bit, &j, info->si_pid);
+		handler_byte(&byte, &bit, &j);
 }
 
 int	init_signals(void)
@@ -85,9 +83,6 @@ int	main(void)
 		ft_printf("Error en la comunicación de señales!");
 		exit (EXIT_FAILURE);
 	}
-	g_buffer = malloc(BUFFER_SIZE);
-	if (!g_buffer)
-		exit (EXIT_FAILURE);
 	ft_bzero(g_buffer, BUFFER_SIZE);
 	while (1)
 		pause();

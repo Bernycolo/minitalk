@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 17:10:39 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/03/31 18:12:43 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/04/17 17:56:52 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@
 # endif
 
 # ifndef TIME
-#  define TIME 100
+#  define TIME 50
 # endif
 
 //				Client
@@ -34,7 +34,7 @@ void	send_msg(char *str, int pid);
 int		validate_pid(int pid);
 
 //				Server
-void	handler_byte(unsigned char *byte, int *bit, int *j, pid_t pid);
+void	handler_byte(unsigned char *byte, int *bit, int *j);
 void	sig_handler(int sign, siginfo_t *info, void *context);
 int		init_signals(void);
 
