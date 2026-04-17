@@ -6,24 +6,23 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:51:42 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/04/17 17:56:23 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/04/17 18:27:55 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minitalk.h"
 
-static char	g_buffer[BUFFER_SIZE];
-
-void	handler_byte(unsigned char *byte, int *bit, int *j)
+void	handler_byte(unsigned char *byte, int *bit, int *j,
+	unsigned char *buffer)
 {
-	if (!g_buffer[0])
+	if (!buffer[0])
 		*j = 0;
 	if ((*j < BUFFER_SIZE - 2) && *byte)
-		g_buffer[(*j)++] = *byte;
+		buffer[(*j)++] = *byte;
 	if (!*byte)
 	{
-		ft_printf("%s\n", g_buffer);
-		ft_bzero(g_buffer, BUFFER_SIZE);
+		ft_printf("%s\n", buffer);
+		ft_bzero(buffer, BUFFER_SIZE);
 		*j = 0;
 	}
 	*bit = 0;
@@ -35,6 +34,7 @@ void	sig_handler(int sign, siginfo_t *info, void *context)
 	static unsigned char	byte;
 	static int				bit;
 	static int				j;
+	static unsigned char	buffer[BUFFER_SIZE];
 
 	(void)context;
 	if (sign == SIGINT || sign == SIGTERM)
@@ -47,7 +47,7 @@ void	sig_handler(int sign, siginfo_t *info, void *context)
 	kill(info->si_pid, SIGUSR1);
 	bit++;
 	if (bit == 8)
-		handler_byte(&byte, &bit, &j);
+		handler_byte(&byte, &bit, &j, buffer);
 }
 
 int	init_signals(void)
@@ -83,7 +83,6 @@ int	main(void)
 		ft_printf("Error en la comunicación de señales!");
 		exit (EXIT_FAILURE);
 	}
-	ft_bzero(g_buffer, BUFFER_SIZE);
 	while (1)
 		pause();
 	return (0);
