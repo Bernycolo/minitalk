@@ -18,10 +18,12 @@ Genera dos ejecutables:
 ### Uso
 
 1. Lanzar el servidor:
-./server
+
+    `./server`
 
 2. Copiar el PID que muestra el servidor y enviar mensaje desde otro terminal:
-./client <PID_DEL_SERVER> "Hola 42"
+
+    `./client <PID_DEL_SERVER> "Hola 42"`
 
 ### Funcionamiento
 - El cliente convierte cada carácter en bits y envía:
