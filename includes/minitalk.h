@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 17:10:39 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/04/17 18:37:30 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/04/17 18:45:58 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@
 
 //				Client
 void	ack_handler(int sig);
-void	send_char(unsigned char c, int pid, volatile sig_atomic_t ack);
+void	send_char(unsigned char c, int pid);
 void	send_msg(char *str, int pid);
 int		validate_pid(int pid);
 
