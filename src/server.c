@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:51:42 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/04/17 18:27:55 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/04/18 20:02:30 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ void	sig_handler(int sign, siginfo_t *info, void *context)
 	(void)context;
 	if (sign == SIGINT || sign == SIGTERM)
 	{
-		write (1, "\nAdios!\n", 8);
+		write (1, "\nGoodbye!\n", 10);
 		exit (EXIT_SUCCESS);
 	}
 	if (sign == SIGUSR1)
@@ -77,10 +77,10 @@ int	main(void)
 	ft_printf("	*************************************************\n");
 	ft_printf("	*		MiniTalk by bconejo-		*\n");
 	ft_printf("	*************************************************\n");
-	ft_printf("		El PID del servidor es: %d\n\n", getpid());
+	ft_printf("			 Server PID is: %d\n\n", getpid());
 	if (init_signals() == -1)
 	{
-		ft_printf("Error en la comunicación de señales!");
+		ft_printf("Error in the initialization of signal communication!");
 		exit (EXIT_FAILURE);
 	}
 	while (1)

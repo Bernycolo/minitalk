@@ -6,7 +6,7 @@
 #    By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/26 14:46:38 by bconejo-          #+#    #+#              #
-#    Updated: 2026/04/12 22:25:58 by bconejo-         ###   ########.fr        #
+#    Updated: 2026/04/18 20:00:02 by bconejo-         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -45,10 +45,11 @@ $(LIBFT): $(LIBFT_DEPS)
 
 $(SERVER): $(OBJ_DIR) $(SRV_OBJ) $(LIBFT)
 	@$(CC) $(CFLAGS) $(INCLUDES) $(SRV_OBJ) $(LIBFT) -o $(SERVER)
+	@echo "✓ $(SERVER) compiled successfully."
 
 $(CLIENT): $(OBJ_DIR) $(CLT_OBJ) $(LIBFT)
 	@$(CC) $(CFLAGS) $(INCLUDES) $(CLT_OBJ) $(LIBFT) -o $(CLIENT)
-
+	@echo "✓ $(CLIENT) compiled successfully."
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
@@ -57,13 +58,13 @@ clean:
 	@rm -f $(SRV_OBJ) $(CLT_OBJ)
 	@rm -rf $(OBJ_DIR)
 	@$(MAKE) -C $(LIBFT_DIR) clean
-	@echo "Limpieza de archivos obj completada."
+	@echo "Obj files cleaned."
 
 fclean: clean
 	@rm -f $(SERVER) $(CLIENT)
 	@$(MAKE) -C $(LIBFT_DIR) fclean
-	@echo "Limpieza de archivos ejecutables completada."
+	@echo "All executables removed."
 
 re: fclean all
 
-.PHONY: $(NAME) all clean fclean re
+.PHONY: all clean fclean re

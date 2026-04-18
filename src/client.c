@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:51:35 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/04/17 17:36:34 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/04/18 19:39:37 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,10 +31,10 @@ void	send_char(unsigned char c, int pid)
 		if ((c >> (7 - i)) & 1)
 		{
 			if (kill(pid, SIGUSR1))
-				exit (ft_printf ("Error: No se pudo enviar SIGUSR1\n"));
+				exit (ft_printf ("Error: Could not send SIGUSR1\n"));
 		}
 		else if (kill(pid, SIGUSR2))
-			exit (ft_printf ("Error: No se pudo enviar SIGUSR2\n"));
+			exit (ft_printf ("Error: Could not send SIGUSR2\n"));
 		while (!g_ack)
 			usleep(TIME);
 		i++;
@@ -63,15 +63,15 @@ int	validate_pid(int pid)
 	{
 		if (kill(pid, 0))
 		{
-			ft_printf ("PID no encontrado, el servidor no se está "
-				"ejecutando o PID erróneo\n");
+			ft_printf ("PID not found, server is not running"
+				" or invalid PID.\n");
 			exit (EXIT_FAILURE);
 		}
 		return (1);
 	}
 	else
 	{
-		ft_printf ("PID Inválido!\n");
+		ft_printf ("Invalid PID!\n");
 		exit (EXIT_FAILURE);
 	}
 }
@@ -94,8 +94,8 @@ int	main(int argc, char **argv)
 	}
 	else
 	{
-		ft_printf ("Número de argumentos inválido!\n");
-		ft_printf("client PID <texto>\n");
+		ft_printf ("Invalid number of arguments!\n");
+		ft_printf("Usage: ./client PID <text>\n");
 		exit (EXIT_FAILURE);
 	}
 	exit (EXIT_SUCCESS);

@@ -44,5 +44,10 @@ En los siguientes artículos podemos ver una explicación sobre la generación y
 
 [DelftStack](https://www.delftstack.com/es/howto/c/send-signal-to-process-in-c/)
 
+## Uso de IA
+Durante la elaboración de este proyecto se ha utilizado GitHub Copilot como apoyo puntual.
+
+La implementación del proyecto, la lógica principal y las decisiones técnicas han sido realizadas por el autor.
+
 ## Autor
 bconejo- (42 Málaga)
