@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 14:51:42 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/04/18 20:02:30 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/04/20 11:36:28 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,10 +80,10 @@ int	main(void)
 	ft_printf("			 Server PID is: %d\n\n", getpid());
 	if (init_signals() == -1)
 	{
-		ft_printf("Error in the initialization of signal communication!");
+		ft_printf("Error in the initialization of signal communication!\n");
 		exit (EXIT_FAILURE);
 	}
 	while (1)
 		pause();
-	return (0);
+	return (EXIT_SUCCESS);
 }
