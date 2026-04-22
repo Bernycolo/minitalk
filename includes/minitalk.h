@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/26 17:10:39 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/04/17 18:45:58 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/04/22 11:51:49 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 # include "libft/libft.h"	// Personal library
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 102400
+#  define BUFFER_SIZE 131072	// MAX argument for Linux
 # endif
 
 # ifndef TIME
