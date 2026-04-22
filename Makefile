@@ -6,7 +6,7 @@
 #    By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/26 14:46:38 by bconejo-          #+#    #+#              #
-#    Updated: 2026/04/18 20:16:16 by bconejo-         ###   ########.fr        #
+#    Updated: 2026/04/22 11:44:57 by bconejo-         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -36,9 +36,9 @@ LIBFT = $(LIBFT_DIR)/libft.a
 LIBFT_DEPS = $(wildcard $(LIBFT_DIR)/*.c) $(wildcard $(LIBFT_DIR)/*.h) $(LIBFT_DIR)/Makefile
 
 # Rules
-$(NAME): $(SERVER) $(CLIENT)
-
 all: $(NAME)
+
+$(NAME): $(SERVER) $(CLIENT)
 
 $(OBJ_DIR):
 	@mkdir -p $(OBJ_DIR)
@@ -46,14 +46,15 @@ $(OBJ_DIR):
 $(LIBFT): $(LIBFT_DEPS)
 	@$(MAKE) -C $(LIBFT_DIR)
 
-$(SERVER): $(OBJ_DIR) $(SRV_OBJ) $(LIBFT)
+$(SERVER): $(SRV_OBJ) $(LIBFT)
 	@$(CC) $(CFLAGS) $(INCLUDES) $(SRV_OBJ) $(LIBFT) -o $(SERVER)
 	@printf "$(GREEN)✓$(RESET) $(SERVER) compiled successfully.\n"
 
-$(CLIENT): $(OBJ_DIR) $(CLT_OBJ) $(LIBFT)
+$(CLIENT): $(CLT_OBJ) $(LIBFT)
 	@$(CC) $(CFLAGS) $(INCLUDES) $(CLT_OBJ) $(LIBFT) -o $(CLIENT)
 	@printf "$(GREEN)✓$(RESET) $(CLIENT) compiled successfully.\n"
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
 	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 # Other rules
