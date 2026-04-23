@@ -6,7 +6,7 @@
 #    By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/26 14:46:38 by bconejo-          #+#    #+#              #
-#    Updated: 2026/04/22 11:44:57 by bconejo-         ###   ########.fr        #
+#    Updated: 2026/04/23 20:14:36 by bconejo-         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,7 +33,6 @@ CLT_OBJ = $(OBJ_DIR)/client.o
 # Libft
 LIBFT_DIR = includes/libft
 LIBFT = $(LIBFT_DIR)/libft.a
-LIBFT_DEPS = $(wildcard $(LIBFT_DIR)/*.c) $(wildcard $(LIBFT_DIR)/*.h) $(LIBFT_DIR)/Makefile
 
 # Rules
 all: $(NAME)
@@ -43,7 +42,7 @@ $(NAME): $(SERVER) $(CLIENT)
 $(OBJ_DIR):
 	@mkdir -p $(OBJ_DIR)
 
-$(LIBFT): $(LIBFT_DEPS)
+$(LIBFT): FORCE
 	@$(MAKE) -C $(LIBFT_DIR)
 
 $(SERVER): $(SRV_OBJ) $(LIBFT)
@@ -71,4 +70,6 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+FORCE:
+
+.PHONY: all clean fclean re FORCE
